@@ -33,7 +33,10 @@ describe('card values are cleartext only when safe to show', () => {
   ])('masks %s', async (key, value) => {
     const field = await card(key, value);
     expect(field.state).toBe('masked');
-    expect(JSON.stringify(field)).not.toMatch(/ada|lovelace|diabetic|1987/i);
+    // The fingerprint is random per session, and its hex can spell "ada" or "1987".
+    const { fingerprint, ...visible } = field;
+    expect(JSON.stringify(visible)).not.toMatch(/ada|lovelace|diabetic|1987/i);
+    if (fingerprint !== undefined) expect(fingerprint).toMatch(/^hmac-sha256:[0-9a-f]{64}$/);
   });
 
   it('keeps the example pack’s cards readable', async () => {
