@@ -333,3 +333,13 @@
   4. **The receiver holds a trace whole or not at all:** conflicting commit SHAs leave the commit unknown, and an over-limit or evicted trace is dropped, reported in `partialSuccess`, and not revived by later spans.
 - **Consequences:** Engineers and CI pipelines can capture, verify, and share deterministic execution proofs with zero Docker containers and zero stored PII.
 - **Limits:** A step contract pins one commit, because node ids are positions in that commit's code, so it does not yet compare behavior across commits. A bundle is unsigned: `verify` shows it is consistent, not who made it.
+
+---
+
+### ADR-026: No inference past a possible early exit
+- **Status:** Accepted
+- **Context:** A step with no record of its own was `Inferred` whenever its block was evidenced. Testing with a real OpenTelemetry SDK showed the final `return` of a handler as `Inferred` in a request shown to have returned earlier.
+- **Decision:** After a sibling that could have returned or thrown, a step without its own record is `Can't tell` unless a later record shows execution got past that point. The rule only lowers `Inferred`.
+- **Invariants at risk and their tests:** Epistemic honesty (`early-exit.test`, with removal and corruption twins).
+- **Limits:** A loop body is flattened into its block, so a `return` inside a loop withholds inference after it even when the loop may not have run. Exceptions thrown inside a called function are not considered.
+

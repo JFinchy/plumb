@@ -340,6 +340,55 @@ function computeFlipCondition(
 const UNPROVEN_ENTRY =
   "Can't tell which entry point this trace ran, so none of these steps is evidenced";
 
+const EXIT_UNPROVEN = 'An earlier return or throw may have ended execution before this step';
+
+/**
+ * A step with no record of its own is not inferred after a sibling that could
+ * have returned or thrown, unless a later record shows execution got past it.
+ * Only ever lowers "Inferred" to "Can't tell".
+ */
+function withdrawPastEarlyExits(steps: ExecutionStep[], nodeById: ReadonlyMap<string, CodeNode>): void {
+  const indexByNode = new Map(steps.map((step, i) => [step.nodeId, i]));
+  const subtree = (id: string, seen = new Set<string>()): string[] => {
+    if (seen.has(id)) return [];
+    seen.add(id);
+    return [id, ...(nodeById.get(id)?.childrenIds ?? []).flatMap((child) => subtree(child, seen))];
+  };
+  // A return inside a called function ends that function, not this one, so only
+  // control-flow nodes are looked into.
+  const mayExit = (id: string, seen = new Set<string>()): boolean => {
+    const node = nodeById.get(id);
+    if (node === undefined || seen.has(id)) return false;
+    seen.add(id);
+    if (node.kind === 'return' || node.kind === 'throw') return true;
+    if (node.kind !== 'branch' && node.kind !== 'branch_arm' && node.kind !== 'catch') return false;
+    return node.childrenIds.some((child) => mayExit(child, seen));
+  };
+
+  for (const parent of nodeById.values()) {
+    // Arms are alternatives to one another; the other children run in order.
+    const sequence = parent.childrenIds.filter((id) => nodeById.get(id)?.kind !== 'branch_arm');
+    let exitPossible = false;
+    const lastEvidenced = sequence.reduce(
+      (last, id, i) =>
+        subtree(id).some((n) => steps[indexByNode.get(n) ?? -1]?.certainty === 'Evidenced') ? i : last,
+      -1,
+    );
+    sequence.forEach((id, i) => {
+      if (exitPossible && i > lastEvidenced) {
+        for (const n of subtree(id)) {
+          const at = indexByNode.get(n);
+          const step = at === undefined ? undefined : steps[at];
+          if (at !== undefined && step?.certainty === 'Inferred') {
+            steps[at] = { ...step, certainty: "Can't tell", certaintyReason: EXIT_UNPROVEN };
+          }
+        }
+      }
+      if (i >= lastEvidenced && mayExit(id)) exitPossible = true;
+    });
+  }
+}
+
 /**
  * Reconcile a masked, read-only `NormalizedTrace` + `TelemetryLog[]` against a
  * deterministic `CodeMap` to produce a validated `StepModel`.
@@ -1220,6 +1269,7 @@ export function stepThrough(input: StepThroughInput): StepModel {
     };
 
     visitNode(rootNode.id, 0, "Can't tell", false);
+    withdrawPastEarlyExits(steps, nodeById);
   }
 
   // As verdict() does: a throw read only from a log line, beside lines that may
