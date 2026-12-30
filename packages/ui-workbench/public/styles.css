@@ -2397,3 +2397,84 @@ dialog.palette-dialog::backdrop {
     border-bottom: 1px solid var(--border);
   }
 }
+
+/* ---------------------------------------------------------------------------
+ * Dark theme, following the system setting. The Visual Stage is already dark;
+ * its browser mock stays light because it stands in for the user's own app.
+ * ------------------------------------------------------------------------- */
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+
+    --bg-app: #0b0d11;
+    --bg-sidebar: #0f1217;
+    --bg-card: #14181f;
+    --bg-subtle: #1a1f28;
+    --border: #252b36;
+    --border-strong: #343c4a;
+
+    --text: #e7e9ee;
+    --text-secondary: #b4bac6;
+    --text-muted: #8b93a3;
+
+    --blue: #60a5fa;
+    --blue-bg: #10213d;
+    --blue-border: #24457a;
+
+    --violet: #a78bfa;
+    --violet-bg: #1e1838;
+    --violet-border: #443479;
+
+    --amber: #fbbf24;
+    --amber-bg: #2a1f0a;
+    --amber-border: #5c4310;
+
+    --emerald: #34d399;
+    --emerald-bg: #0b271e;
+    --emerald-border: #15573f;
+
+    --red: #f87171;
+    --red-bg: #2e1316;
+    --red-border: #6b252a;
+
+    --slate: #94a3b8;
+    --slate-bg: #1a2130;
+    --slate-border: #2f3a4d;
+  }
+
+  ::-webkit-scrollbar-thumb { background: #2f3746; }
+  ::-webkit-scrollbar-thumb:hover { background: #475163; }
+
+  .nav-btn:hover { background: rgba(255, 255, 255, 0.05); }
+  .sidebar-footer { background: #0c0f13; }
+  .btn-primary,
+  .play-btn { color: #0b0d11; }
+  .brand-badge { background: #e7e9ee; color: #0b0d11; }
+  .toast { background: #232a36; }
+
+  .insp-header,
+  .tabs-bar,
+  .tree-row:hover,
+  .op-pre,
+  .step-card-head:hover,
+  .step-card-body,
+  .ghost-strip,
+  .pr-pseudo-line { background: var(--bg-subtle); }
+  .tree-row,
+  .pr-pseudo-line { border-bottom-color: var(--border); }
+  .tree-row.kind-flag,
+  .tree-row.pr-row-changed,
+  .untaken-row { background: var(--amber-bg); }
+  .untaken-row,
+  .mutation-banner { color: #fcd34d; }
+  .sandbox-banner { color: #93c5fd; }
+  .fold-pill:hover { background: var(--border); }
+  .scrub-rail { background: var(--border); }
+
+  /* The history timeline sets its colours as SVG attributes, which CSS overrides. */
+  .swimlane-card svg rect { fill: var(--bg-subtle); stroke: var(--border); }
+  .swimlane-card svg text[fill='#3f3f46'],
+  .swimlane-card svg text[fill='#18181b'] { fill: var(--text-secondary); }
+  .swimlane-card svg line { stroke: var(--border-strong); }
+  .swimlane-card svg .node-dot { stroke: var(--bg-card); }
+}
