@@ -1,0 +1,42 @@
+{
+  "name": "@plumb/ui-workbench",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "bin": {
+    "plumb": "./dist/plumb-cli.js",
+    "plumb-workbench": "./dist/cli.js"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "dependencies": {
+    "@plumb/adapter-github-deployments": "*",
+    "@plumb/adapter-go": "*",
+    "@plumb/adapter-inline-capture": "*",
+    "@plumb/adapter-jaeger": "*",
+    "@plumb/adapter-loki": "*",
+    "@plumb/adapter-otlp-file": "*",
+    "@plumb/adapter-pagerduty": "*",
+    "@plumb/adapter-playwright": "*",
+    "@plumb/adapter-request-history": "*",
+    "@plumb/adapter-tauri-rust": "*",
+    "@plumb/adapter-tempo": "*",
+    "@plumb/adapter-typescript": "*",
+    "@plumb/core-model": "*",
+    "@plumb/evidence-engine": "*",
+    "@plumb/history-differ": "*",
+    "@plumb/map-builder": "*",
+    "@plumb/masker": "*"
+  },
+  "scripts": {
+    "build": "tsc -b tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p tsconfig.test.json --noEmit",
+    "start": "node dist/cli.js"
+  }
+}

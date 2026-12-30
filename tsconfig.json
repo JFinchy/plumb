@@ -1,0 +1,27 @@
+{
+  "files": [],
+  "references": [
+    { "path": "packages/core-model" },
+    { "path": "packages/map-builder" },
+    { "path": "adapters/languages/typescript" },
+    { "path": "adapters/languages/tauri-rust" },
+    { "path": "adapters/languages/go" },
+    { "path": "packages/history-differ" },
+    { "path": "packages/masker" },
+    { "path": "packages/evidence-engine" },
+    { "path": "adapters/logs/loki" },
+    { "path": "adapters/apm/tempo" },
+    { "path": "adapters/apm/jaeger" },
+    { "path": "adapters/apm/otlp-file" },
+    { "path": "adapters/apm/datadog" },
+    { "path": "adapters/history/request-history" },
+    { "path": "adapters/ui-capture/playwright" },
+    { "path": "adapters/gateway/inline-capture" },
+    { "path": "adapters/domain/example-bookshop" },
+    { "path": "adapters/incident/pagerduty" },
+    { "path": "adapters/deploys/github" },
+    { "path": "adapters/runtime/node-inspector" },
+    { "path": "packages/ui-workbench" },
+    { "path": "packages/mcp-server" }
+  ]
+}

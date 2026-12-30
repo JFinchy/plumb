@@ -1,0 +1,28 @@
+{
+  "name": "plumb",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "workspaces": [
+    "packages/*",
+    "adapters/*/*"
+  ],
+  "scripts": {
+    "build": "tsc -b",
+    "test": "vitest run",
+    "test:determinism": "vitest run .determinism.test.",
+    "test:pii": "vitest run .pii.test.",
+    "typecheck": "tsc -b && npm run typecheck --workspaces --if-present",
+    "lint": "node scripts/lint-adapter-isolation.mjs",
+    "ui": "node packages/ui-workbench/dist/cli.js",
+    "mcp": "node packages/mcp-server/dist/cli.js",
+    "plumb": "node packages/ui-workbench/dist/plumb-cli.js"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "typescript": "5.9.3",
+    "vitest": "5.1.2"
+  }
+}

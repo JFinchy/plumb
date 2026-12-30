@@ -1,0 +1,13 @@
+services:
+  jaeger:
+    # Optional: pin an immutable image digest for strict reproducibility, e.g.:
+    # image: jaegertracing/jaeger@sha256:<digest>
+    image: jaegertracing/jaeger:2
+    container_name: plumb-jaeger
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:16686:16686"
+      - "127.0.0.1:4317:4317"
+      - "127.0.0.1:4318:4318"
+    # Host-side health probe: curl -fsS http://127.0.0.1:16686/
+    # (jaegertracing/jaeger:2 is distroless/scratch without curl/wget)

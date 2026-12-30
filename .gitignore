@@ -1,0 +1,12 @@
+node_modules/
+dist/
+*.tsbuildinfo
+.plumb/
+.DS_Store
+.env
+.env.*
+!.env.example
+coverage/
+*.log
+audit*.jsonl
+HANDOFF.md

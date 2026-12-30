@@ -1,0 +1,16 @@
+{
+  "_comment": "Claude Code .mcp.json syntax. In Cursor or VS Code write ${env:PLUMB_MCP_TOKEN} instead. NEVER commit a real token: export PLUMB_MCP_TOKEN in your shell.",
+  "mcpServers": {
+    "plumb": {
+      "command": "node",
+      "args": [
+        "packages/mcp-server/dist/cli.js",
+        "--allowed-repo-root",
+        "."
+      ],
+      "env": {
+        "PLUMB_MCP_TOKEN": "${PLUMB_MCP_TOKEN}"
+      }
+    }
+  }
+}
