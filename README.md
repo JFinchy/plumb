@@ -198,6 +198,8 @@ Local Docker topologies (`grafana/otel-lgtm`, OTel Collector, Jaeger) and instru
 ### Traces & Domain Pack requirements
 
 - Traces must carry `commit.sha` (or `vcs.commit.sha`) matching `--repo`/`--ref` for code mapping, plus consistent `service.name` (or `appServices` mapping in the pack).
+- **A log line counts only with a `log.prefix` attribute.** Log bodies are masked, so set `log.prefix` to the fixed text at the start of the message, never a value from the request. Without it, a branch that only a log shows stays `Can't tell`.
+- With the OpenTelemetry Node SDK, set `OTEL_RESOURCE_ATTRIBUTES=vcs.commit.sha=$(git rev-parse HEAD)` along with the two exporter variables above. HTTP entry points also need `http.route`, which web frameworks' instrumentation normally sets.
 - See [`adapters/domain/example-bookshop/src/index.ts`](./adapters/domain/example-bookshop/src/index.ts) for a full domain pack (`identifierKinds`, `cardFacts`, `history`, `journeys`, `incidentServices`, `appServices`). Non-sensitive `history.identifierKind` values only; all-digit IDs are never sent in backend queries.
 
 ### MCP Server (`npm run mcp -- --help`)
